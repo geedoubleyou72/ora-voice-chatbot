@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" data-theme="ember" data-view="talk">
+<head>
+<meta charset="utf-8">
+<title>ORA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/static/css/tokens.css">
+<link rel="stylesheet" href="/static/css/base.css">
+<link rel="stylesheet" href="/static/css/shell.css">
+<link rel="stylesheet" href="/static/css/talk.css">
+<link rel="stylesheet" href="/static/css/dock.css">
+<link rel="stylesheet" href="/static/css/panes.css">
+<link rel="stylesheet" href="/static/css/workflows.css">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-tune" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></symbol>
+  <symbol id="i-memory" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-system" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+  <symbol id="i-collapse" viewBox="0 0 24 24"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" ry="2"/><path d="M6 8h.001"/><path d="M10 8h.001"/><path d="M14 8h.001"/><path d="M18 8h.001"/><path d="M8 12h.001"/><path d="M12 12h.001"/><path d="M16 12h.001"/><path d="M7 16h10"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5Z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.17 6.81a2.83 2.83 0 0 0-4-4L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M16 4h2a2 2 0 0 1 2 2v4"/><path d="M21 14H11"/><path d="m15 10-4 4 4 4"/></symbol>
+  <symbol id="i-voice" viewBox="0 0 24 24"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></symbol>
+  <symbol id="i-typed" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/><path d="m21 3-9 9"/><path d="M15 3h6v6"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8 19 13"/><path d="M15 9h.01"/><path d="M17.8 6.2 19 5"/><path d="m3 21 9-9"/><path d="M12.2 6.2 11 5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol>
+  <symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"/><path d="M12 12v3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></symbol>
+</svg>
+
+<div id="splash" role="status" aria-live="polite">
+  <div class="boot">
+    <div class="mark"><div class="w" aria-label="ORA"><span>O</span><span>R</span><span>A</span></div><div class="v" id="splash-v">starting</div></div>
+    <div class="brail">
+      <div class="bar"><i id="b-voice"></i><i id="b-ears"></i><i id="b-warm"></i><i id="b-llm"></i></div>
+      <div class="labels"><span id="l-voice"><b>voice</b><em id="t-voice"></em></span><span id="l-ears"><b>ears</b><em id="t-ears"></em></span><span id="l-warm"><b>warm</b><em id="t-warm"></em></span><span id="l-llm"><b>llm</b><em id="t-llm"></em></span></div>
+    </div>
+    <div class="stage"><b id="stage-txt">Starting…</b><span class="mono" id="stage-t">0.0 s</span></div>
+    <div class="bootfail" id="boot-fail" role="alert">
+      <b id="boot-fail-title">Startup failed</b>
+      <p id="boot-fail-text"></p>
+      <pre class="detail" id="boot-fail-detail"></pre>
+      <div class="acts"><button class="btn sm primary" id="boot-retry">Retry</button><button class="btn sm" id="boot-details">Show details</button><button class="btn sm ghost" id="boot-cont" hidden>Continue anyway</button></div>
+    </div>
+  </div>
+</div>
+
+
+<div id="app" hidden>
+  <header class="topbar glass" id="topbar">
+    <div class="brand"><span class="conn wait" id="conn" title="Connection"></span><span class="w">ORA</span><span class="title" id="sess"><b id="ttl">Today</b><span id="tsub"></span></span></div>
+    <div class="viewseg" role="tablist" aria-label="View" id="viewseg">
+      <button role="tab" data-view="talk" aria-selected="true" title="Talk (F)"><svg class="i s"><use href="#i-voice"/></svg>Talk</button>
+      <button role="tab" data-view="flows" aria-selected="false" title="Workflows (F)"><svg class="i s"><use href="#i-workflow"/></svg>Workflows <kbd>F</kbd></button>
+    </div>
+    <div class="tbr">
+      <div class="tabs" role="tablist" aria-label="Panels" id="tabs">
+        <button class="tab" role="tab" data-tab="advisor" aria-selected="false" aria-controls="pane-advisor" title="Advisor (A)"><svg class="i s"><use href="#i-gauge"/></svg><span class="tl">Advisor</span> <kbd>A</kbd></button>
+        <button class="tab" role="tab" data-tab="tune" aria-selected="true" aria-controls="pane-tune" title="Tune (T)"><svg class="i s"><use href="#i-tune"/></svg><span class="tl">Tune</span> <kbd>T</kbd></button>
+        <button class="tab" role="tab" data-tab="memory" aria-selected="false" aria-controls="pane-memory" title="Memory (M)"><svg class="i s"><use href="#i-memory"/></svg><span class="tl">Memory</span> <kbd>M</kbd></button>
+        <button class="tab" role="tab" data-tab="system" aria-selected="false" aria-controls="pane-system" title="System (S)"><svg class="i s"><use href="#i-system"/></svg><span class="tl">System</span> <kbd>S</kbd></button>
+      </div>
+      <span class="tbsep" aria-hidden="true"></span>
+      <button class="icobtn" id="appear" title="Appearance (Tune › Appearance)" aria-label="Appearance"><svg class="i"><use href="#i-palette"/></svg></button>
+    <div class="notif" id="notif">
+      <button class="icobtn" id="notif-btn" title="Notifications" aria-label="Notifications" aria-expanded="false" aria-controls="notif-pop"><svg class="i"><use href="#i-bell"/></svg><span class="nb" id="notif-n" hidden>0</span></button>
+      <div class="notif-pop" id="notif-pop" hidden role="region" aria-label="Notifications">
+        <div class="np-head"><b>Notifications</b><span class="sp"></span><button class="lnk" id="toast-clear" hidden>Clear all</button></div>
+        <div class="np-list" id="toasts" aria-live="polite"></div>
+        <div class="np-empty" id="notif-empty">Nothing new.</div>
+      </div>
+    </div>
+
+      <button class="icobtn" id="help" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><svg class="i"><use href="#i-keyboard"/></svg></button>
+      <button class="icobtn" id="collapse" title="Hide panel (])" aria-label="Hide panel" aria-pressed="false"><svg class="i"><use href="#i-collapse"/></svg></button>
+    </div>
+  </header>
+
+  <main class="shell" id="shell">
+    <aside class="panel glass" id="tx" aria-label="Conversation">
+      <div class="ph"><h2>Conversation</h2><span class="meta mono" id="tx-meta"></span><button class="icobtn sm" id="tx-hide" title="Hide conversation ([)" aria-label="Hide conversation"><svg class="i s"><use href="#i-expand"/></svg></button></div>
+      <div class="transcript" id="transcript" tabindex="0" aria-label="Transcript"><div class="col" id="col"></div></div>
+      <div class="gutter gutter-tx" id="gutter-tx" role="separator" aria-orientation="vertical" aria-label="Resize conversation — arrow keys" tabindex="0"></div>
+    </aside>
+
+    <aside class="panel glass dense" id="lib" aria-label="Workflow library">
+      <div class="ph"><h2>Workflows</h2><span class="meta mono" id="lib-meta">none yet</span></div>
+      <div class="pb" id="lib-body"></div>
+    </aside>
+
+    <section class="stage" id="stage" aria-label="Stage">
+      <div class="telemetry" id="telemetry" aria-label="Last turn">
+        <div><span class="caps">first audio</span><b class="num" id="sh-aud">—</b></div>
+        <div><span class="caps">llm ttft</span><b class="num" id="sh-tok">—</b></div>
+        <div class="t-recall"><span class="caps">recall</span><b class="num" id="sh-rec">—</b></div>
+        <div class="t-rtf"><span class="caps">rtf</span><b class="num" id="sh-rtf">—</b></div>
+      </div>
+      <div class="banners" id="banners"></div>
+      <div class="caption" id="caption" aria-live="polite"><figure class="sh-vis" id="sh-vis" hidden aria-label="What ORA looked at"><img id="sh-vis-img" alt=""><figcaption id="sh-vis-cap"></figcaption></figure><div class="word" id="sh-word">Idle</div><div class="sub" id="sh-sub"></div><div class="sh-iv" id="sh-iv" hidden></div></div>
+      <div class="dropzone" id="dropzone" hidden><div><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><b>Drop an image to edit it</b><small>Then say what to change</small></div></div>
+    </section>
+
+    <section class="plane glass dense" id="canvas" aria-label="Workflow canvas">
+      <div class="state-block" id="flows-empty">
+        <svg class="i l" aria-hidden="true"><use href="#i-workflow"/></svg>
+        <h3>No workflows yet</h3>
+        <p>A workflow is a few steps ORA runs for you — read your inbox at 7, rank it, speak a brief. You will build them here by voice or on this canvas, and ORA asks before every action.</p>
+        <p class="cause mono">Gmail connects in A6 G2 · the canvas editor arrives in A6 G4</p>
+      </div>
+    </section>
+
+    <aside class="panel glass dense" id="dock" aria-label="Panel">
+      <div class="ph dock-head"><h2 id="dock-title">Tune</h2><span class="meta" id="dock-sub"></span></div>
+      <div class="dock-body pb">
+        <section class="pane" id="pane-advisor" role="tabpanel" aria-label="Advisor">
+          <div class="pstate" id="adv-state"></div>
+          <div class="sect first">
+            <div class="sect-h"><span class="caps">Verdict</span><span class="caps plain" id="adv-when"></span></div>
+            <div class="group verdict" id="adv-verdict"></div>
+          </div>
+          <div class="sect">
+            <div class="sect-h"><span class="caps">Resources</span><span class="caps plain" id="adv-res-sub"></span></div>
+            <div class="group pad" id="adv-res"></div>
+          </div>
+          <div class="sect">
+            <div class="sect-h"><span class="caps">Leak watch</span><span class="caps plain" id="adv-watch-sub"></span></div>
+            <div class="group" id="adv-watch"></div>
+          </div>
+          <div class="sect" id="adv-sec-model">
+            <div class="sect-h" id="adv-model-h"><span class="caps">Model</span><span class="caps plain" id="adv-model-sub"></span></div>
+            <div class="group" id="adv-model"></div>
+            <div class="sect-h sub-h"><span class="caps">Models on this machine</span><span class="caps plain" id="adv-picks-sub"></span></div>
+            <div class="group" id="adv-picks"></div>
+          </div>
+          <div class="sect" id="adv-sec-recs">
+            <div class="sect-h"><span class="caps">Recommended settings</span><span class="caps plain" id="adv-recs-sub"></span></div>
+            <div class="group" id="adv-recs"></div>
+          </div>
+          <div class="sect" id="adv-sec-lm">
+            <div class="sect-h"><span class="caps" id="adv-lm-h">LM Studio</span><span class="caps plain">change these by hand</span></div>
+            <div class="group" id="adv-lm"></div>
+          </div>
+          <div class="sect" id="adv-sec-meas">
+            <div class="sect-h"><span class="caps">Measured</span><span class="caps plain" id="adv-meas-sub">last 10 turns · ms</span></div>
+            <div class="group" id="adv-meas"></div>
+          </div>
+        </section>
+
+        <section class="pane on" id="pane-tune" role="tabpanel" aria-label="Tune">
+          <div class="search"><svg class="i s"><use href="#i-search"/></svg><input type="search" placeholder="Filter settings" id="filter" aria-label="Filter settings"></div>
+          <div class="pstate" id="tune-state"></div>
+          <div class="seg-ctl" id="presets" role="group" aria-label="Presets"></div>
+          <div class="presets-user" id="presets-user" role="group" aria-label="Your presets"></div>
+          <div id="tune-sections"></div>
+          <div class="pstate" id="tune-nomatch" hidden></div>
+        </section>
+
+        <section class="pane" id="pane-memory" role="tabpanel" aria-label="Memory">
+          <div class="seg-ctl mem-nav" id="mem-nav" role="toolbar" aria-label="Memory views">
+            <button data-v="profile" aria-pressed="true" title="What ORA knows about you (1)">Profile</button><button data-v="timeline" aria-pressed="false" title="Past conversations (2)">Timeline</button><button data-v="search" aria-pressed="false" title="Search everything (3)">Search</button><button data-v="interview" aria-pressed="false" title="First-run interview (4)">Interview</button><button data-v="forget" aria-pressed="false" title="Forget a topic (5)">Forget</button>
+          </div>
+
+          <div class="pstate" id="mem-state"></div>
+          <div class="mem-view" id="mv-profile">
+            <div class="mem-tools"><svg class="i s"><use href="#i-search"/></svg><input class="inp" id="mp-filter" type="search" placeholder="Filter profile lines" aria-label="Filter profile lines" autocomplete="off"><span class="mem-count mono" id="mp-count"></span></div>
+            <div id="mp-secs" aria-live="polite"></div>
+          </div>
+
+          <div class="mem-view" id="mv-timeline" hidden>
+            <div class="sect first">
+              <div class="sect-h"><span class="caps" id="mt-h">Conversations</span><button class="lnk" id="mt-refresh">Refresh</button></div>
+              <div class="group"><ul class="mlist mt-list" id="mt-list"></ul></div>
+              <div class="btnrow tight mem-more"><button class="btn sm ghost" id="mt-more" hidden>Show older</button></div>
+            </div>
+          </div>
+
+          <div class="mem-view" id="mv-search" hidden>
+            <form class="mem-tools" id="ms-form" role="search"><svg class="i s"><use href="#i-search"/></svg><input class="inp" id="ms-q" type="search" placeholder="Search profile, summaries and every exchange" aria-label="Search memory" autocomplete="off"><span class="mem-count mono" id="ms-meta"></span></form>
+            <div id="ms-out" aria-live="polite"></div>
+          </div>
+
+          <div class="mem-view" id="mv-interview" hidden>
+            <div class="sect first" id="iv-sect" hidden>
+              <div class="sect-h"><span class="caps">Interview</span><span class="caps plain" id="iv-sub"></span></div>
+              <div class="group pad">
+                <div class="iv-prog" role="progressbar" aria-label="Interview progress" aria-valuemin="0" aria-valuemax="100" id="iv-prog"><i id="iv-bar"></i></div>
+                <p class="iv-now" id="iv-now"></p>
+                <div class="btnrow tight"><button class="btn sm primary" id="iv-go">Start interview</button><button class="btn sm" id="iv-pause" hidden>Pause</button><button class="btn sm ghost" id="iv-end">End for good</button></div>
+              </div>
+              <div class="group"><ul class="mlist iv-secs" id="iv-secs"></ul></div>
+            </div>
+            <p class="mempty boxed" id="iv-off" hidden>The interview needs the memory database, which hasn't opened. Check the log for “archive:” lines.</p>
+          </div>
+
+          <div class="mem-view" id="mv-forget" hidden>
+            <div class="sect first">
+              <div class="sect-h"><span class="caps">Forget everything about…</span></div>
+              <div class="group pad">
+                <form class="mf-row" id="mf-form"><input class="inp" id="mf-q" placeholder="A name or topic — e.g. brisket, my brother Mike" aria-label="Topic to forget" autocomplete="off"><button class="btn sm" type="submit" id="mf-find">Find</button></form>
+                <div id="mf-out" aria-live="polite"></div>
+              </div>
+            </div>
+            <div class="sect">
+              <div class="sect-h"><span class="caps">By voice</span></div>
+              <div class="group"><ul class="mlist mem-say">
+                <li><div><b>“Forget that”</b><small>Drops the exchange you just had — from the archive, the transcript and anything it saved to your profile.</small></div></li>
+                <li><div><b>“Forget everything about …”</b><small>ORA says what it found and asks once. “Yes” forgets it; anything else keeps it.</small></div></li>
+                <li><div><b>“That's wrong”</b><small>Right after ORA used or saved a line about you, removes that line from your profile.</small></div></li>
+              </ul></div>
+            </div>
+            <div class="sect">
+              <div class="sect-h"><span class="caps">Archive</span><button class="lnk" id="mf-stats-refresh">Refresh</button></div>
+              <div class="group"><div class="kv" id="mf-stats"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pane" id="pane-system" role="tabpanel" aria-label="System">
+          <div class="pstate" id="sys-state"></div>
+          <div class="sect first" id="sys-status">
+            <div class="sect-h"><span class="caps">Status</span><button class="lnk" id="probe">Refresh</button></div>
+            <div class="group"><div class="kv" id="sys-kv"></div></div>
+          </div>
+          <div class="sect">
+            <div class="sect-h"><span class="caps">Logging</span><span class="caps plain">level is in Tune › Advanced</span></div>
+            <div class="group">
+              <div class="row"><div class="lab"><b>Log folder</b><small id="log-path">logs/ in the app folder</small></div><div class="ctl span2"><button class="btn sm" id="openlogs"><svg class="i s"><use href="#i-folder"/></svg>Open folder</button></div><span></span></div>
+              <div class="row"><div class="lab"><b>Diagnostics</b><small>Last 200 log lines + version, OS, resolved config</small></div><div class="ctl span2"><button class="btn sm" id="diag"><svg class="i s"><use href="#i-copy"/></svg>Copy</button></div><span></span></div>
+            </div>
+          </div>
+          <div class="sect">
+            <div class="sect-h"><span class="caps">Last 10 turns</span><span class="caps plain">first audio, ms</span></div>
+            <div class="group spark-card" id="spark-card">
+              <div class="spark" id="spark"></div>
+              <div class="legend between" id="spark-legend"></div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+      <div class="gutter" id="gutter" role="separator" aria-orientation="vertical" aria-label="Resize panel — arrow keys" tabindex="0"></div>
+    </aside>
+
+    <aside class="panel glass dense" id="insp" aria-label="Inspector">
+      <div class="ph"><h2>Inspector</h2></div>
+      <div class="pb"><p class="hint">Pick a step on the canvas to see what it does, the tool it calls and its risk class. Press A, T, M or S to open a panel here instead.</p></div>
+    </aside>
+  </main>
+
+  <footer class="transport glass" id="transport" aria-label="Voice controls">
+      <div class="rail" id="rail" data-state="connecting" aria-live="polite">
+        <div class="rail-state"><div class="rail-word" id="rword">Connecting</div><div class="rail-sub" id="rsub"></div></div>
+        <div class="meters">
+          <span class="caps">mic</span><div class="mtr" id="m-mic" title="Microphone level"><i></i></div>
+          <span class="caps">vad</span><div class="mtr" id="m-vad" title="Voice activity · tick = threshold"><i></i><s id="vad-tick"></s></div>
+        </div>
+        <div class="track" id="track" aria-hidden="true">
+          <div class="env" id="env"></div>
+          <div class="bar">
+            <div class="seg stt" id="s-stt"></div>
+            <div class="seg tok" id="s-tok"></div>
+            <div class="seg aud" id="s-aud"></div>
+          </div>
+          <div class="scale">
+            <i style="left:0"></i><i style="left:31.25%"></i><b style="left:31.25%">500</b><i class="t1000" style="left:62.5%"></i><b class="t1000" style="left:62.5%" title="1000 ms target">1 s</b><i style="left:93.75%"></i>
+          </div>
+        </div>
+        <div class="meters" style="grid-template-columns:24px 1fr">
+          <span class="caps">out</span><div class="mtr" id="m-out" title="Playback level"><i></i></div>
+        </div>
+        <div class="readout" id="readout">
+          <span>stt</span><span>first tok</span><span>first audio</span><span>total</span><span>rtf</span>
+          <b class="k1" id="r-stt">—</b><b class="k2" id="r-tok">—</b><b class="k3" id="r-aud">—</b><b id="r-tot">—</b><b id="r-rtf">—</b>
+        </div>
+      </div>
+      <div class="composer">
+        <button class="btn primary" id="listen" aria-pressed="false"><svg class="i"><use href="#i-mic"/></svg>Listen <kbd>L</kbd></button>
+        <button class="btn" id="stop"><svg class="i"><use href="#i-stop"/></svg>Stop <kbd>Esc</kbd></button>
+        <button class="btn ghost" id="new"><svg class="i"><use href="#i-plus"/></svg>New <kbd>N</kbd></button>
+        <button class="btn ghost look" id="look-cam" title="ORA looks through your camera (one picture, then the camera is off)" aria-label="Look through the camera"><svg class="i"><use href="#i-camera"/></svg>Look</button>
+        <button class="btn ghost look" id="look-scr" title="ORA looks at the screen your mouse is on (one picture)" aria-label="Look at my screen"><svg class="i"><use href="#i-monitor"/></svg>Screen</button>
+        <button class="btn work" id="work" role="switch" aria-checked="false" title="Work mode: big local model, text replies, voice paused (W)"><svg class="i"><use href="#i-cpu"/></svg><span id="work-l">Work</span> <kbd>W</kbd></button>
+        <div class="field"><input id="composer" type="text" autocomplete="off" placeholder="Type to ORA — Enter sends, hold Space to talk" aria-label="Message ORA"><kbd class="k">/</kbd></div>
+        <button class="btn" id="send"><svg class="i s"><use href="#i-send"/></svg>Send</button>
+      </div>
+  </footer>
+</div>
+
+<div class="overlay" id="shortcuts" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+  <div class="sheet">
+    <h2><svg class="i"><use href="#i-keyboard"/></svg>Keyboard<span class="sp"></span><button class="icobtn" id="sc-x" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></h2>
+    <div class="kgrid">
+      <div>
+        <div class="caps">Talk</div>
+        <div class="kr"><span>Push to talk (hold)</span><div><kbd class="k">Space</kbd></div></div>
+        <div class="kr"><span>Listen on / off</span><div><kbd class="k">L</kbd></div></div>
+        <div class="kr"><span>Stop ORA talking</span><div><kbd class="k">Esc</kbd></div></div>
+        <div class="kr"><span>New conversation</span><div><kbd class="k">N</kbd></div></div>
+        <div class="kr"><span>Work mode on / off</span><div><kbd class="k">W</kbd></div></div>
+        <div class="kr"><span>Focus composer</span><div><kbd class="k">/</kbd></div></div>
+        <div class="kr"><span>Send typed message</span><div><kbd class="k">Enter</kbd></div></div>
+      </div>
+      <div>
+        <div class="caps">Views</div>
+        <div class="kr"><span>Talk ⇄ Workflows</span><div><kbd class="k">F</kbd></div></div>
+        <div class="kr"><span>Notifications</span><div><kbd class="k">B</kbd></div></div>
+        <div class="caps">Panels</div>
+        <div class="kr"><span>Advisor</span><div><kbd class="k">A</kbd></div></div>
+        <div class="kr"><span>Tune</span><div><kbd class="k">T</kbd></div></div>
+        <div class="kr"><span>Memory</span><div><kbd class="k">M</kbd></div></div>
+        <div class="kr"><span>System</span><div><kbd class="k">S</kbd></div></div>
+        <div class="kr"><span>Hide / show panel</span><div><kbd class="k">]</kbd></div></div>
+        <div class="kr"><span>Hide / show conversation</span><div><kbd class="k">[</kbd></div></div>
+        <div class="kr"><span>Retry (a panel showing an error)</span><div><kbd class="k">R</kbd></div></div>
+        <div class="kr"><span>Memory views</span><div><kbd class="k">1</kbd><kbd class="k">5</kbd></div></div>
+        <div class="kr"><span>Filter settings</span><div><kbd class="k">Ctrl</kbd><kbd class="k">F</kbd></div></div>
+        <div class="kr"><span>Resize panel (gutter focused)</span><div><kbd class="k">←</kbd><kbd class="k">→</kbd></div></div>
+        <div class="kr"><span>This sheet</span><div><kbd class="k">?</kbd></div></div>
+      </div>
+    </div>
+    <p class="note">Y / R / N answer an agent request only while its card is on screen; elsewhere N is New. Single letters are ignored while the composer or a settings field has focus. Esc always stops ORA, then closes whatever is open.</p>
+  </div>
+</div>
+
+<dialog class="confirm" id="confirm">
+  <h3 id="confirm-title">Are you sure?</h3>
+  <p id="confirm-text"></p>
+  <div class="acts"><button class="btn sm ghost" id="confirm-no">Cancel</button><button class="btn sm danger" id="confirm-yes">Delete</button></div>
+</dialog>
+
+<script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

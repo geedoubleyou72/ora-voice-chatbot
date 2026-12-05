@@ -1,0 +1,168 @@
+/* ORA — design tokens (A5 D2 Orb system). Role-named; values are the Ember default.
+   Copied from design/d2-tokens.css at D4 step 2 and the single source from here on
+   (design/tokens.css is the retired v2 set, kept for history). Contrast: design/d2-contrast.md.
+   Glass tint / opacity / blur / edge are overwritten at runtime from Tune › Appearance (js/stage.js). */
+:root {
+  /* type — Typography A (settled 2026-09-21 / 2026-10-06) */
+  --font-display: "Inter Tight", "Segoe UI", sans-serif;
+  --font-ui: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "Consolas", monospace;
+  --fs-caps: 11px;  --lh-caps: 16px;  --track-caps: .08em;
+  --fs-meta: 12px;  --lh-meta: 16px;
+  --fs-ui: 13px;    --lh-ui: 18px;
+  --fs-body: 14px;  --lh-body: 20px;
+  --fs-read: 15px;  --lh-read: 23px;
+  --fs-title: 17px; --lh-title: 22px;
+  --fs-h: 22px;     --lh-h: 26px;   --track-h: -.015em;
+  --fs-display: 30px; --lh-display: 34px; --track-display: -.02em;
+  --fs-stage: 34px; --lh-stage: 40px; --track-stage: .34em;
+  --fs-num: 15px;   --lh-num: 18px;   /* tabular readouts, Plex Mono */
+
+  /* spacing — 4 px base */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px;
+
+  /* radii */
+  --r-chip: 4px; --r-control: 6px; --r-field: 8px; --r-card: 10px; --r-panel: 16px; --r-pill: 999px;
+
+  /* surfaces — solid ladder (stage off, inputs, cards inside glass) */
+  --surface-scene: #05060a;     /* behind the light; follows the form's bg colour */
+  --surface-sunken: #0E0F12;
+  --surface-canvas: #121316;
+  --surface-base: #16181C;
+  --surface-raised: #1D2025;
+  --surface-overlay: #24272D;
+  --surface-hover: rgba(255,255,255,.045);
+  --surface-press: rgba(255,255,255,.07);
+
+  /* glass — Grant override 2026-10-06 ("override the dark glass rule"); tint/opacity/blur user-adjustable */
+  --glass-tint: 13,10,9;              /* rgb of Tune › Appearance › Glass tint (#0d0a09) */
+  --glass-op: .46;                    /* Glass opacity 46 % */
+  --glass: rgba(var(--glass-tint), var(--glass-op));
+  --glass-dense: rgba(var(--glass-tint), calc(var(--glass-op) + .30)); /* dock, canvas, cards: data-dense floors at 76 % */
+  --glass-blur: 22px;
+  --glass-edge: rgba(227,191,150,.22);
+  --glass-edge-soft: rgba(227,191,150,.09);
+  --glass-sheen: inset 0 1px 0 rgba(255,255,255,.05);
+
+  /* lines */
+  --line-hair: rgba(255,255,255,.07);
+  --line-strong: rgba(255,255,255,.14);
+  --line-edge: rgba(255,255,255,.34);   /* node borders + connections at rest (3.1:1) */
+
+  /* text */
+  --text-primary: #ECEDEF;
+  --text-secondary: #A7ABB4;
+  --text-tertiary: #8B909A;
+  --text-disabled: #5B606A;
+  --text-on-accent: #121316;
+
+  /* accent — Ember (default); Tide / Volt / Kammer swap these 7 only */
+  --accent: #E8A045;
+  --accent-hover: #F0B060;
+  --accent-press: #D28F38;
+  --accent-soft: rgba(232,160,69,.14);
+  --accent-line: rgba(232,160,69,.55);
+  --accent-glow: rgba(232,160,69,.28);
+  --accent-text: #F0B060;               /* accent used AS text on glass (≥ 4.5:1) */
+
+  /* semantic — real state only, never decoration */
+  --ok: #3DCF9A;   --ok-soft: rgba(61,207,154,.14);
+  --warn: #F2C14E; --warn-soft: rgba(242,193,78,.14);
+  --err: #FF7A7A;  --err-soft: rgba(255,122,122,.14);
+  --sleep: #8B909A;
+
+  /* agent risk classes (A6 G0 decision 3) — mapped onto semantics, no new hues */
+  --risk-read: var(--text-secondary);  --risk-read-soft: rgba(167,171,180,.12);
+  --risk-write: var(--warn);           --risk-write-soft: var(--warn-soft);
+  --risk-exec: var(--err);             --risk-exec-soft: var(--err-soft);
+  --taint: var(--err);
+
+  /* elevation */
+  --shadow-raised: 0 1px 1px rgba(0,0,0,.25), 0 2px 8px rgba(0,0,0,.18);
+  --shadow-panel: 0 1px 2px rgba(0,0,0,.30), 0 18px 48px rgba(0,0,0,.34);
+  --shadow-overlay: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.35), 0 24px 64px rgba(0,0,0,.30);
+  --focus-ring: 0 0 0 2px var(--surface-canvas), 0 0 0 4px var(--accent);
+
+  /* motion */
+  --dur-instant: 80ms; --dur-fast: 140ms; --dur-base: 220ms; --dur-slow: 340ms; --dur-stage: 520ms;
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+  --ease-in-out: cubic-bezier(.65,0,.35,1);
+  --ease-spring: cubic-bezier(.34,1.3,.64,1);
+  --ease-linear: linear;
+
+  /* layout */
+  --edge: 14px; --gap: 12px;
+  --topbar-h: 48px; --transport-h: 132px;
+  --tx-w: 380px; --tx-min: 320px; --tx-max: 520px;
+  --dock-w: 420px; --dock-min: 360px; --dock-max: 640px;
+  --lib-w: 280px; --insp-w: 360px;
+  --hit-min: 28px; --row-h: 36px; --node-w: 232px;
+
+  /* z-layers */
+  --z-scene: 0; --z-dock: 10; --z-panel: 10; --z-transport: 20; --z-canvas-ui: 30; --z-ask: 35; --z-toast: 40; --z-popover: 50; --z-overlay: 60; --z-splash: 100;
+}
+html[data-theme="tide"] { --accent: #45B6D9; --accent-hover: #63C6E4; --accent-press: #33A2C4; --accent-soft: rgba(69,182,217,.14); --accent-line: rgba(69,182,217,.55); --accent-glow: rgba(69,182,217,.28); --accent-text: #63C6E4; }
+html[data-theme="volt"] { --accent: #C8E04A; --accent-hover: #D5EA6A; --accent-press: #B3CB35; --accent-soft: rgba(200,224,74,.14); --accent-line: rgba(200,224,74,.55); --accent-glow: rgba(200,224,74,.26); --accent-text: #D5EA6A; --ok: #4FD6B8; --ok-soft: rgba(79,214,184,.14); }
+html[data-theme="kammer"] { --font-display: "Fraunces", Georgia, serif; --surface-canvas: #191510; --surface-base: #1F1A13; --surface-raised: #27211A; --surface-overlay: #312A21; --surface-sunken: #110E0A; --text-primary: #EADFC7; --text-secondary: #BDAF93; --text-tertiary: #A0947A; --text-disabled: #5E5545; --text-on-accent: #191510; --accent: #C9A45C; --accent-hover: #D8B676; --accent-press: #B5914C; --accent-soft: rgba(201,164,92,.14); --accent-line: rgba(201,164,92,.55); --accent-glow: rgba(201,164,92,.26); --accent-text: #D8B676; --ok: #8FC98A; --warn: #E4B65A; --err: #E88A78; }
+html[data-theme="kammer"] { --line-hair: rgba(234,223,199,.08); --line-strong: rgba(234,223,199,.16); --ok-soft: rgba(143,201,138,.14); --warn-soft: rgba(228,182,90,.14); --err-soft: rgba(232,138,120,.14); }
+@media (prefers-reduced-motion: reduce) { :root { --dur-instant: 0ms; --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-stage: 0ms; } }
+html[data-reduced-motion] { --dur-instant: 0ms; --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-stage: 0ms; }
+
+/* data series — shades of the accent for a figure's 2nd / 3rd part (timing segments, VRAM split, leak lines).
+   D2 allows accent on live figures and meter lines; these never mark state. Follow the theme's accent. */
+:root { --series-2: color-mix(in srgb, var(--accent) 62%, transparent); --series-3: color-mix(in srgb, var(--accent) 36%, transparent); }
+
+/* =====================================================================
+   2026-10-29 ANALOG RESKIN (Approach B) — war-worn instrument: soot, oxidised brass,
+   amber phosphor, recessed bezels. Overrides the Ember defaults above; themes (tide / volt /
+   kammer) still win on their accents because html[data-theme] is more specific.
+   Revert: restore tokens.css.bak-crt-20261029.
+   ===================================================================== */
+:root {
+  --r-chip: 2px; --r-control: 3px; --r-field: 3px; --r-card: 4px; --r-panel: 6px;
+
+  --surface-scene: #080605;
+  --surface-sunken: #0a0807;
+  --surface-canvas: #110e0b;
+  --surface-base: #17130f;
+  --surface-raised: #1f1a14;
+  --surface-overlay: #2a231b;
+  --surface-hover: rgba(255,214,160,.05);
+  --surface-press: rgba(255,214,160,.08);
+
+  --text-primary: #EDE3CF;
+  --text-secondary: #B5A88E;
+  --text-tertiary: #8F836C;
+  --text-disabled: #5A5244;
+  --text-on-accent: #1a1006;
+
+  --accent: #F0A640; --accent-hover: #FFBA5C; --accent-press: #D88E2C;
+  --accent-soft: rgba(240,166,64,.13); --accent-line: rgba(240,166,64,.55); --accent-glow: rgba(240,166,64,.32); --accent-text: #FFBA5C;
+
+  --line-hair: rgba(232,200,150,.08);
+  --line-strong: rgba(232,200,150,.16);
+  --line-edge: rgba(232,200,150,.34);
+
+  /* instrument materials */
+  --brass: #b08a4a; --brass-hi: #e3c48a; --brass-lo: #5a4320; --rust: #7a3a18; --olive: #4a4e2c;
+  --phosphor: #ffb04a; --phosphor-hot: #ffd9a0; --phosphor-green: #9fd36a; --soot: #070504;
+  --phosphor-glow: 0 0 6px rgba(255,176,74,.55), 0 0 18px rgba(255,140,40,.22);
+  --metal: linear-gradient(180deg, #2e261e 0%, #1c1712 55%, #15110d 100%);
+  --metal-hover: linear-gradient(180deg, #382e24 0%, #221c16 55%, #18130f 100%);
+  --well: linear-gradient(180deg, #050403 0%, #0c0907 100%);
+  --bevel-out: inset 0 1px 0 rgba(255,230,190,.09), inset 0 -1px 0 rgba(0,0,0,.55), 0 1px 0 rgba(0,0,0,.55), 0 2px 3px rgba(0,0,0,.35);
+  --bevel-in: inset 0 2px 4px rgba(0,0,0,.7), inset 0 0 0 1px rgba(0,0,0,.45), 0 1px 0 rgba(255,230,190,.06);
+  --rivet: radial-gradient(circle at 40% 38%, #f0dcaa 0, #b08a4a 1.4px, #4a3518 3px, rgba(0,0,0,.65) 3.7px, rgba(0,0,0,0) 4.5px);
+
+  /* textures — tiny SVG noise, no binary assets */
+  --tex-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .74  1.4 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tex-grime: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .05  0 0 0 0 .035  0 0 0 0 .02  2.2 0 0 0 -1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --tex-scratch: repeating-linear-gradient(103deg, rgba(255,232,196,0) 0 37px, rgba(255,232,196,.035) 37px 38px, rgba(255,232,196,0) 38px 91px),
+                 repeating-linear-gradient(-71deg, rgba(255,232,196,0) 0 61px, rgba(255,232,196,.025) 61px 62px, rgba(255,232,196,0) 62px 143px);
+
+  --glass-edge: rgba(176,138,74,.42);
+  --glass-edge-soft: rgba(176,138,74,.16);
+  --glass-sheen: inset 0 1px 0 rgba(255,232,196,.07), inset 0 0 0 1px rgba(0,0,0,.35), inset 0 0 28px rgba(0,0,0,.35);
+  --shadow-raised: 0 1px 0 rgba(0,0,0,.6), 0 2px 4px rgba(0,0,0,.4);
+  --shadow-panel: 0 1px 0 rgba(0,0,0,.6), 0 3px 4px rgba(0,0,0,.45), 0 18px 44px rgba(0,0,0,.5);
+}

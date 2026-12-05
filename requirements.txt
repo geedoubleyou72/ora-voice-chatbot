@@ -1,0 +1,38 @@
+# ORA Chatterbox v2 — read before editing.
+#
+# torch / torchaudio are NOT here: setup.bat installs the cu128 build from
+# the PyTorch index (RTX 50-series needs sm_120 kernels; the PyPI wheel on
+# Windows is CPU-only).
+#
+# chatterbox-tts is NOT here either: its metadata pins torch==2.6.0, and
+# letting pip resolve that silently replaces the CUDA torch with the CPU
+# wheel. setup.bat installs it with --no-deps; every dependency it actually
+# needs is listed below, pinned to what chatterbox-tts 0.1.7 asks for.
+
+setuptools<81
+
+# --- server ---
+fastapi>=0.143.0          # A15: 0.143.0 (2026-10-08) — OTel auto-config now opt-in, ORA doesn't use it
+uvicorn[standard]>=0.27
+websockets>=12
+httpx>=0.27
+numpy>=1.24,<2.0
+psutil>=5.9
+
+# --- speech to text / VAD ---
+faster-whisper>=1.0.3
+silero-vad>=5.1
+
+# --- text to speech: chatterbox-tts 0.1.7 dependency set (minus torch) ---
+librosa==0.11.0
+s3tokenizer>=0.3.0
+transformers==5.2.0
+diffusers==0.29.0
+conformer==0.3.2
+safetensors==0.5.3
+omegaconf
+pyloudnorm
+resemble-perth
+# tokenizer helpers imported by chatterbox's tokenizer module
+pykakasi==2.3.0
+spacy-pkuseg

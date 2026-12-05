@@ -1,0 +1,6 @@
+/* A5 D4 step 2: Inter Tight and IBM Plex Sans ship as variable fonts (fvar/gvar) — one file, every weight
+   (the stage word's 300 included). The old per-weight files were byte-identical copies of these. Plex Mono is static. */
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url('/static/fonts/inter-tight-var.woff2') format('woff2');}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:100 700;font-display:swap;src:url('/static/fonts/ibm-plex-sans-var.woff2') format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('/static/fonts/ibm-plex-mono-400.woff2') format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('/static/fonts/ibm-plex-mono-500.woff2') format('woff2');}
